@@ -1,0 +1,70 @@
+{
+  "name": "TerraTrust DAO",
+  "description": "Decentralized governance for the carbon credit marketplace",
+  "governance_token": "TTCC",
+  "voting_period": 604800,
+  "execution_delay": 259200,
+  "quorum": "1000000000",
+  "proposal_threshold": "10000000",
+  "voting_power_calculation": "token_weighted",
+  "proposal_types": [
+    {
+      "name": "platform_upgrade",
+      "quorum_multiplier": 1.5,
+      "execution_delay_multiplier": 2,
+      "description": "Major platform upgrades and changes"
+    },
+    {
+      "name": "carbon_validation_criteria",
+      "quorum_multiplier": 1.2,
+      "execution_delay_multiplier": 1,
+      "description": "Changes to AI validation criteria"
+    },
+    {
+      "name": "reward_distribution",
+      "quorum_multiplier": 1.0,
+      "execution_delay_multiplier": 1,
+      "description": "Changes to reward distribution"
+    },
+    {
+      "name": "emergency_pause",
+      "quorum_multiplier": 0.5,
+      "execution_delay_multiplier": 0.1,
+      "description": "Emergency platform pause"
+    }
+  ],
+  "roles": [
+    {
+      "name": "validator",
+      "permissions": ["validate_projects", "update_ai_models"],
+      "token_requirement": "50000000"
+    },
+    {
+      "name": "governor",
+      "permissions": ["create_proposals", "execute_proposals"],
+      "token_requirement": "10000000"
+    },
+    {
+      "name": "emergency_council",
+      "permissions": ["emergency_pause", "emergency_execute"],
+      "token_requirement": "100000000"
+    }
+  ],
+  "treasury": {
+    "address": "dao_treasury_address",
+    "funding_sources": ["carbon_credit_fees", "staking_rewards", "marketplace_fees"],
+    "allocation": {
+      "development": 0.4,
+      "marketing": 0.2,
+      "environmental_projects": 0.3,
+      "emergency_fund": 0.1
+    }
+  },
+  "metadata": {
+    "governance_type": "carbon_credit_focused",
+    "environmental_impact": "positive",
+    "transparency": "fully_auditable",
+    "decentralization": "high"
+  }
+}
+

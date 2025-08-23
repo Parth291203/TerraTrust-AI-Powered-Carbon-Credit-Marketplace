@@ -1,0 +1,49 @@
+{
+  "name": "Carbon Credit Staking Pool",
+  "description": "Stake carbon credits to earn rewards and participate in governance",
+  "staking_token": "TTCC",
+  "reward_token": "TTCC",
+  "lock_period": 2592000,
+  "minimum_stake": "1000000",
+  "maximum_stake": "1000000000000",
+  "reward_rates": [
+    {
+      "tier": "bronze",
+      "min_stake": "1000000",
+      "max_stake": "10000000",
+      "reward_rate": 0.05,
+      "description": "5% APY for basic staking"
+    },
+    {
+      "tier": "silver",
+      "min_stake": "10000000",
+      "max_stake": "100000000",
+      "reward_rate": 0.08,
+      "description": "8% APY for medium staking"
+    },
+    {
+      "tier": "gold",
+      "min_stake": "100000000",
+      "max_stake": "1000000000000",
+      "reward_rate": 0.12,
+      "description": "12% APY for large staking"
+    }
+  ],
+  "governance_benefits": {
+    "voting_power_multiplier": 1.5,
+    "proposal_creation_threshold": "10000000",
+    "quorum_multiplier": 1.2
+  },
+  "environmental_impact": {
+    "carbon_offset_multiplier": 1.1,
+    "biodiversity_bonus": 0.05,
+    "sustainability_score_boost": 0.1
+  },
+  "metadata": {
+    "staking_type": "carbon_credit_backed",
+    "environmental_impact": "positive",
+    "governance_integration": "dao_voting_power",
+    "transparency": "on_chain_verifiable"
+  }
+}
+

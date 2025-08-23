@@ -1,0 +1,15 @@
+{
+  "name": "terratrust",
+  "version": "1.0.0",
+  "description": "Carbon Credit DeFi Platform",
+  "scripts": {
+    "start:ai": "cd ai-engine && python app.py",
+    "start:blockchain": "cd blockchain && npx hardhat node",
+    "start:frontend": "cd client && npm run dev",
+    "start:all": "concurrently \"npm run start:ai\" \"npm run start:blockchain\" \"npm run start:frontend\"",
+    "install:all": "cd ai-engine && pip install -r requirements.txt && cd ../blockchain && npm install && cd ../client && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}

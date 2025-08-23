@@ -1,0 +1,52 @@
+{
+  "name": "Carbon Credit Distribution Splitter",
+  "description": "Distributes carbon credit rewards based on validation scores and environmental impact",
+  "conditions": [
+    {
+      "name": "high_impact",
+      "threshold": 0.9,
+      "split_percentage": 80,
+      "description": "High environmental impact projects get 80% of rewards"
+    },
+    {
+      "name": "medium_impact",
+      "threshold": 0.7,
+      "split_percentage": 60,
+      "description": "Medium impact projects get 60% of rewards"
+    },
+    {
+      "name": "low_impact",
+      "threshold": 0.5,
+      "split_percentage": 40,
+      "description": "Low impact projects get 40% of rewards"
+    }
+  ],
+  "recipients": [
+    {
+      "address": "project_creator",
+      "percentage": 70,
+      "role": "carbon_project_owner"
+    },
+    {
+      "address": "validator_pool",
+      "percentage": 15,
+      "role": "ai_validator_rewards"
+    },
+    {
+      "address": "dao_treasury",
+      "percentage": 10,
+      "role": "governance_funding"
+    },
+    {
+      "address": "environmental_fund",
+      "percentage": 5,
+      "role": "environmental_impact_fund"
+    }
+  ],
+  "metadata": {
+    "validation_criteria": ["tree_density", "carbon_sequestration", "land_use", "biodiversity"],
+    "transparency": "on_chain_auditable",
+    "governance": "dao_controlled"
+  }
+}
+

@@ -1,0 +1,74 @@
+[
+  {
+    "test": "Frontend Service",
+    "status": "PASS",
+    "details": "Running on http://localhost:5173",
+    "timestamp": "2025-08-23 01:28:47"
+  },
+  {
+    "test": "AI Engine Health",
+    "status": "PASS",
+    "details": "Status: healthy",
+    "timestamp": "2025-08-23 01:28:49"
+  },
+  {
+    "test": "AI Model Info",
+    "status": "PASS",
+    "details": "Model loaded: False",
+    "timestamp": "2025-08-23 01:28:51"
+  },
+  {
+    "test": "Blockchain Service",
+    "status": "PASS",
+    "details": "Block number: 0x0",
+    "timestamp": "2025-08-23 01:28:53"
+  },
+  {
+    "test": "Andromeda Connection",
+    "status": "PASS",
+    "details": "Status: connected, Mock: True",
+    "timestamp": "2025-08-23 01:28:55"
+  },
+  {
+    "test": "Andromeda Statistics",
+    "status": "PASS",
+    "details": "Credits: 50000, Projects: 150",
+    "timestamp": "2025-08-23 01:28:57"
+  },
+  {
+    "test": "Andromeda Token Creation",
+    "status": "PASS",
+    "details": "Token: andr1carboncredittest_project_001",
+    "timestamp": "2025-08-23 01:28:59"
+  },
+  {
+    "test": "aOS Statistics",
+    "status": "PASS",
+    "details": "Platform stats retrieved",
+    "timestamp": "2025-08-23 01:29:01"
+  },
+  {
+    "test": "aOS Marketplace",
+    "status": "PASS",
+    "details": "Marketplace data retrieved",
+    "timestamp": "2025-08-23 01:29:03"
+  },
+  {
+    "test": "Carbon Validation",
+    "status": "FAIL",
+    "details": "Status code: 400",
+    "timestamp": "2025-08-23 01:29:06"
+  },
+  {
+    "test": "CosmWasm Contract",
+    "status": "PASS",
+    "details": "Contract file exists: blockchain/carbon_credit_contract.rs",
+    "timestamp": "2025-08-23 01:29:06"
+  },
+  {
+    "test": "Cargo Configuration",
+    "status": "PASS",
+    "details": "Cargo.toml exists: blockchain/Cargo.toml",
+    "timestamp": "2025-08-23 01:29:06"
+  }
+]

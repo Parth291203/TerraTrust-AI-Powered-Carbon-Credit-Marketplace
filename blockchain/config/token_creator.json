@@ -1,0 +1,25 @@
+{
+  "name": "TerraTrust Carbon Credit Token",
+  "symbol": "TTCC",
+  "decimals": 6,
+  "initial_supply": "0",
+  "description": "AI-verified carbon credit tokens backed by real environmental impact",
+  "features": {
+    "mintable": true,
+    "burnable": true,
+    "pausable": true,
+    "blacklist": false
+  },
+  "metadata": {
+    "project_type": "carbon_credit",
+    "validation_method": "ai_verified",
+    "environmental_impact": "carbon_sequestration",
+    "transparency": "blockchain_auditable"
+  },
+  "permissions": {
+    "mint_roles": ["validator", "dao"],
+    "burn_roles": ["owner", "dao"],
+    "pause_roles": ["owner", "emergency_council"]
+  }
+}
+
