@@ -1,10 +1,7 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import os
-from PIL import Image
-import numpy as np
 from werkzeug.utils import secure_filename
-import json
 import uuid
 from carbon_validator import validator
 from blockchain_integration import blockchain

@@ -1,7 +1,6 @@
 import numpy as np
 import cv2
 import os
-import json
 from carbon_validator import CarbonCreditValidator
 import matplotlib.pyplot as plt
 import tensorflow as tf

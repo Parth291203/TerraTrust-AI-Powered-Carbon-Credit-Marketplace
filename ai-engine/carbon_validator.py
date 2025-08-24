@@ -1,13 +1,9 @@
 import cv2
 import numpy as np
-import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras import layers
-import matplotlib.pyplot as plt
 import os
-import json
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import train_test_split
 import pickle
 
 class CarbonCreditValidator:

@@ -134,8 +134,6 @@ netstat -an | Select-String ":3001|:5000|:8545"
 
 ## 🏆 Key Features Working
 
-## 🏆 Key Features Working
-
 1. **💰 Complete Wallet System** - Global state with real-time ETH/token balances
 2. **🛒 Functional Marketplace** - Buy/sell carbon credits with instant wallet updates
 3. **🌱 AI-Powered Tokenization** - Create tokens with automatic balance sync
