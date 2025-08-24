@@ -28,13 +28,13 @@ class AndromedaIntegration:
                 response = requests.get(f"{self.andromeda_rpc}/status", timeout=5)
                 if response.status_code == 200:
                     self.connected = True
-                    print("✅ Connected to Andromeda OS")
+                    print("✓ Connected to Andromeda OS")
                     return True
             except Exception as e:
-                print(f"⚠️ Could not connect to Andromeda OS: {e}")
+                print(f"Warning: Could not connect to Andromeda OS: {e}")
         
         # Default to mock mode for development
-        print("🔄 Using mock mode for development")
+        print("Using mock mode for development")
         self.mock_mode = True
         self.connected = True
         return True
@@ -43,7 +43,7 @@ class AndromedaIntegration:
         """Deploy Carbon Credit CosmWasm contract to Andromeda"""
         if self.mock_mode:
             contract_address = "andr1mockcarboncreditcontractaddress123456789"
-            print(f"🔄 Mock deployment: Carbon Credit contract deployed at {contract_address}")
+            print(f"Mock deployment: Carbon Credit contract deployed at {contract_address}")
             return contract_address
         
         # Real deployment would use Andromeda CLI
@@ -62,7 +62,7 @@ class AndromedaIntegration:
                     "block_height": 12345,
                     "transaction_hash": "andr1mocktxhash123456789"
                 }
-                print(f"🔄 Mock token creation: {token_data}")
+                print(f"Mock token creation: {token_data}")
                 return token_data
             
             # Real implementation would use CosmWasm contract
@@ -84,7 +84,7 @@ class AndromedaIntegration:
                     "block_height": 12346,
                     "verifier": "andr1validatoraddress123456789"
                 }
-                print(f"🔄 Mock verification: {verification_data}")
+                print(f"Mock verification: {verification_data}")
                 return verification_data
             
             # Real verification would use CosmWasm contract
@@ -99,7 +99,7 @@ class AndromedaIntegration:
         try:
             if self.mock_mode:
                 balance = 1000  # Mock balance
-                print(f"🔄 Mock balance for {address}: {balance} credits")
+                print(f"Mock balance for {address}: {balance} credits")
                 return balance
             
             # Real balance query would use CosmWasm contract
@@ -120,7 +120,7 @@ class AndromedaIntegration:
                     "reward_rate": 0.05,  # 5% APY
                     "transaction_hash": "andr1stakingtxhash123456789"
                 }
-                print(f"🔄 Mock staking: {staking_data}")
+                print(f"Mock staking: {staking_data}")
                 return staking_data
             
             # Real staking would use CosmWasm contract
@@ -140,7 +140,7 @@ class AndromedaIntegration:
                     "voter_address": self.wallet_address,
                     "transaction_hash": "andr1votingtxhash123456789"
                 }
-                print(f"🔄 Mock voting: {voting_data}")
+                print(f"Mock voting: {voting_data}")
                 return voting_data
             
             # Real voting would use CosmWasm contract
@@ -162,7 +162,7 @@ class AndromedaIntegration:
                     "dao_proposals": 12,
                     "platform_revenue": 5000
                 }
-                print(f"🔄 Mock statistics: {stats}")
+                print(f"Mock statistics: {stats}")
                 return stats
             
             # Real statistics would query multiple CosmWasm contracts
