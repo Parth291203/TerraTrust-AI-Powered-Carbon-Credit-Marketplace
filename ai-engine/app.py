@@ -84,6 +84,29 @@ def get_carbon_credit(project_id):
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
+@app.route('/wallet-balance', methods=['GET'])
+def get_wallet_balance():
+    """Get wallet balance including ETH and carbon credits"""
+    try:
+        # Get address from query parameter or use default account
+        address = request.args.get('address')
+        
+        result = blockchain.get_wallet_balance(address)
+        return jsonify(result)
+    
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/wallet-balance/<address>', methods=['GET'])
+def get_wallet_balance_by_address(address):
+    """Get wallet balance for specific address"""
+    try:
+        result = blockchain.get_wallet_balance(address)
+        return jsonify(result)
+    
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
 @app.route('/health', methods=['GET'])
 def health_check():
     """Health check endpoint"""

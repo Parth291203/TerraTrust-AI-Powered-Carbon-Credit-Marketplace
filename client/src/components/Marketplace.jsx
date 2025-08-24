@@ -1,18 +1,25 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaChartLine, FaLeaf } from "react-icons/fa";
+import { useWallet } from '../contexts/WalletContext';
 
 const Marketplace = () => {
   const [carbonCredits, setCarbonCredits] = useState([]);
-  const [wallet, setWallet] = useState(null);
   const [loading, setLoading] = useState(false);
   const [filter, setFilter] = useState('all');
   const [sortBy, setSortBy] = useState('price');
   const [selectedCredit, setSelectedCredit] = useState(null);
   const [showWalletModal, setShowWalletModal] = useState(false);
-  const [walletBalance, setWalletBalance] = useState({ cosmos: 0, andromeda: 0 });
   const [buyAmount, setBuyAmount] = useState('');
   const [selectedListing, setSelectedListing] = useState(null);
+
+  // Get wallet functions
+  const { 
+    walletData, 
+    purchaseCarbonCredits, 
+    sellCarbonCredits, 
+    getEthBalance 
+  } = useWallet();
 
   // Mock data for carbon credits
   const mockCarbonCredits = [
@@ -22,6 +29,7 @@ const Marketplace = () => {
       projectName: "Amazon Rainforest Conservation",
       carbonAmount: 100,
       pricePerTon: 25,
+      priceInEth: 1.5,
       totalValue: 2500,
       verificationStatus: "verified",
       location: "Brazil",
@@ -38,6 +46,7 @@ const Marketplace = () => {
       projectName: "Solar Farm India",
       carbonAmount: 250,
       pricePerTon: 18,
+      priceInEth: 2.8,
       totalValue: 4500,
       verificationStatus: "verified",
       location: "Rajasthan, India",
@@ -90,59 +99,42 @@ const Marketplace = () => {
     }
   };
 
-  const connectWallet = async (walletType) => {
-    try {
-      if (walletType === "keplr") {
-        const offlineSigner = window.getOfflineSigner("cosmoshub-4");
-        const accounts = await offlineSigner.getAccounts();
-        setWallet({
-          connected: true,
-          address: accounts[0].address,
-          type: "keplr"
-        });
-        updateWalletBalance(accounts[0].address);
-      } else if (walletType === "station") {
-        // Terra Station integration
-        if (window.station) {
-          const result = await window.station.connect();
-          setWallet({
-            connected: true,
-            address: result.address,
-            type: "station"
-          });
-          updateWalletBalance(result.address);
-        }
-      }
-      setShowWalletModal(false);
-    } catch (error) {
-      console.error("Wallet connection failed:", error);
-    }
-  };
-
-  const updateWalletBalance = async (address) => {
-    // Mock balance update - in real implementation, query blockchain
-    setWalletBalance({
-      cosmos: Math.random() * 1000,
-      andromeda: Math.random() * 500
-    });
-  };
-
   const purchaseCarbonCredit = async (credit) => {
-    if (!wallet?.connected) {
+    if (!walletData?.address) {
       setShowWalletModal(true);
       return;
     }
 
     setLoading(true);
     try {
-      // Simulate transaction
+      // Calculate ETH cost
+      const ethCost = credit.priceInEth || (credit.carbonAmount * 0.01);
+      
+      if (getEthBalance() < ethCost) {
+        alert('Insufficient ETH balance');
+        setLoading(false);
+        return;
+      }
+
+      // Simulate transaction delay
       await new Promise(resolve => setTimeout(resolve, 2000));
       
-      // Update UI
-      alert(`Successfully purchased ${credit.carbonAmount} tons of carbon credits from ${credit.projectName}!`);
+      // Update wallet with purchase
+      const success = purchaseCarbonCredits({
+        amount: credit.carbonAmount,
+        price: ethCost,
+        projectType: credit.projectName
+      });
       
-      // Update wallet balance
-      updateWalletBalance(wallet.address);
+      if (success) {
+        alert(`Successfully purchased ${credit.carbonAmount} tons of carbon credits from ${credit.projectName}!\nCost: ${ethCost.toFixed(4)} ETH\nNew token added to your wallet!`);
+        
+        // Remove credit from marketplace (simulate sold out)
+        setCarbonCredits(prev => prev.filter(c => c.id !== credit.id));
+      } else {
+        alert("Purchase failed. Please check your balance and try again.");
+      }
+      
     } catch (error) {
       console.error("Purchase failed:", error);
       alert("Purchase failed. Please try again.");
@@ -151,29 +143,56 @@ const Marketplace = () => {
     }
   };
 
+  useEffect(() => {
+    setCarbonCredits(mockCarbonCredits);
+  }, []);
+
   const handlePurchase = async (listing, buyAmount) => {
+    if (!walletData?.address) {
+      alert('Please connect your wallet first using the navbar wallet display');
+      return;
+    }
+
     if (!buyAmount || buyAmount <= 0) {
       alert('Please enter a valid amount');
       return;
     }
 
+    setLoading(true);
     try {
-      // Simulate purchase transaction
-      const purchaseData = {
-        listing_id: listing.id,
-        buyer_address: '0x1234...', // User's wallet address
-        amount: parseInt(buyAmount),
-        total_price: listing.pricePerTon * parseInt(buyAmount)
-      };
-
-      // In a real implementation, this would interact with the blockchain
-      console.log('Purchase transaction:', purchaseData);
+      // Calculate ETH cost
+      const ethCost = listing.priceInEth || (listing.carbonAmount * 0.01);
       
-      alert(`Successfully purchased ${buyAmount} tokens for ${purchaseData.total_price} USD`);
+      if (getEthBalance() < ethCost) {
+        alert('Insufficient ETH balance');
+        setLoading(false);
+        return;
+      }
+
+      // Simulate transaction delay
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      // Update wallet with purchase
+      const success = purchaseCarbonCredits({
+        amount: parseInt(buyAmount),
+        price: ethCost,
+        projectType: listing.projectName
+      });
+      
+      if (success) {
+        alert(`Successfully purchased ${buyAmount} tons of carbon credits from ${listing.projectName}!\nCost: ${ethCost.toFixed(4)} ETH\nNew token added to your wallet!`);
+        
+        // Remove credit from marketplace (simulate sold out)
+        setCarbonCredits(prev => prev.filter(c => c.id !== listing.id));
+      } else {
+        alert("Purchase failed. Please check your balance and try again.");
+      }
       
     } catch (error) {
       console.error('Error purchasing tokens:', error);
       alert('Error purchasing tokens. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -350,23 +369,14 @@ const Marketplace = () => {
           <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4">
             <h3 className="text-lg font-semibold mb-4">Connect Wallet</h3>
             <div className="space-y-3">
-              <button
-                onClick={() => connectWallet("keplr")}
-                className="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 px-4 rounded-lg font-medium"
-              >
-                Connect Keplr Wallet
-              </button>
-              <button
-                onClick={() => connectWallet("station")}
-                className="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 px-4 rounded-lg font-medium"
-              >
-                Connect Terra Station
-              </button>
+              <p className="text-gray-600 mb-4">
+                Please use the wallet display in the navigation bar to connect your wallet.
+              </p>
               <button
                 onClick={() => setShowWalletModal(false)}
-                className="w-full bg-gray-300 hover:bg-gray-400 text-gray-700 py-3 px-4 rounded-lg font-medium"
+                className="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 px-4 rounded-lg font-medium"
               >
-                Cancel
+                Got it!
               </button>
             </div>
           </div>

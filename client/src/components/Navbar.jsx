@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import { FaChevronDown } from "react-icons/fa";
+import WalletDisplay from "./WalletDisplay";
 
 const Navbar = () => {
   const location = useLocation();
@@ -23,6 +24,7 @@ const Navbar = () => {
     { to: "/", label: "Home", icon: "🏠" },
     { to: "/dashboard", label: "Dashboard", icon: "📊" },
     { to: "/tokenize", label: "Tokenize", icon: "🪙" },
+    { to: "/wallet", label: "Wallet", icon: "👛" },
     { to: "/marketplace", label: "Marketplace", icon: "🏪" },
     { to: "/lending", label: "Lending", icon: "💰" }
   ];
@@ -202,6 +204,11 @@ const Navbar = () => {
                   )}
                 </AnimatePresence>
               </div>
+            </div>
+
+            {/* Wallet Display - Desktop */}
+            <div className="hidden lg:block">
+              <WalletDisplay compact={true} />
             </div>
 
             {/* Mobile Menu Button */}

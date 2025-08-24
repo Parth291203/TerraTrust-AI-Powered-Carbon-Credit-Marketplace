@@ -1,15 +1,22 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { useWallet } from '../contexts/WalletContext';
 
 const EnhancedMarketplace = () => {
   const [carbonCredits, setCarbonCredits] = useState([]);
-  const [wallet, setWallet] = useState(null);
   const [loading, setLoading] = useState(false);
   const [filter, setFilter] = useState('all');
   const [sortBy, setSortBy] = useState('price');
   const [selectedCredit, setSelectedCredit] = useState(null);
   const [showWalletModal, setShowWalletModal] = useState(false);
-  const [walletBalance, setWalletBalance] = useState({ cosmos: 0, andromeda: 0, terra: 0 });
+  
+  // Get wallet functions
+  const { 
+    walletData, 
+    purchaseCarbonCredits, 
+    sellCarbonCredits, 
+    getEthBalance 
+  } = useWallet();
 
   // Mock data for carbon credits with Andromeda OS integration
   const mockCarbonCredits = [
@@ -20,6 +27,7 @@ const EnhancedMarketplace = () => {
       projectName: "Amazon Rainforest Conservation",
       carbonAmount: 100,
       pricePerTon: 25,
+      priceInEth: 1.5,
       totalValue: 2500,
       verificationStatus: "verified",
       location: "Brazil",
@@ -40,6 +48,7 @@ const EnhancedMarketplace = () => {
       projectName: "Solar Farm India",
       carbonAmount: 250,
       pricePerTon: 18,
+      priceInEth: 2.8,
       totalValue: 4500,
       verificationStatus: "verified",
       location: "Rajasthan, India",
@@ -77,7 +86,7 @@ const EnhancedMarketplace = () => {
 
   useEffect(() => {
     setCarbonCredits(mockCarbonCredits);
-    checkWalletConnection();
+    // Remove checkWalletConnection as we're using WalletContext
   }, []);
 
   const checkWalletConnection = async () => {
@@ -164,31 +173,40 @@ const EnhancedMarketplace = () => {
   };
 
   const purchaseCarbonCredit = async (credit) => {
-    if (!wallet?.connected) {
-      setShowWalletModal(true);
+    if (!walletData?.address) {
+      alert('Please connect your wallet first using the navbar wallet display');
       return;
     }
 
     setLoading(true);
     try {
-      // Simulate Andromeda OS transaction
-      const txData = {
-        contractAddress: credit.contractAddress,
-        msg: {
-          purchase: {
-            token_id: credit.tokenId,
-            amount: credit.carbonAmount,
-            buyer: wallet.address
-          }
-        }
-      };
+      // Check if user has enough ETH
+      const ethCost = credit.priceInEth || (credit.carbonAmount * 0.01); // Default pricing
+      
+      if (getEthBalance() < ethCost) {
+        alert('Insufficient ETH balance');
+        return;
+      }
 
       // Simulate transaction delay
       await new Promise(resolve => setTimeout(resolve, 3000));
       
-      alert(`Successfully purchased ${credit.carbonAmount} tons of carbon credits from ${credit.projectName}! Transaction: ${Math.random().toString(36).substr(2, 9)}`);
+      // Update wallet with purchase
+      const success = purchaseCarbonCredits({
+        amount: credit.carbonAmount,
+        price: ethCost,
+        projectType: credit.projectName
+      });
       
-      updateWalletBalance(wallet.address);
+      if (success) {
+        alert(`Successfully purchased ${credit.carbonAmount} tons of carbon credits from ${credit.projectName}!\nCost: ${ethCost.toFixed(4)} ETH\nNew token added to your wallet!`);
+        
+        // Remove credit from marketplace (simulate sold out)
+        setCarbonCredits(prev => prev.filter(c => c.id !== credit.id));
+      } else {
+        alert("Purchase failed. Please check your balance and try again.");
+      }
+      
     } catch (error) {
       console.error("Purchase failed:", error);
       alert("Purchase failed. Please try again.");
@@ -198,8 +216,8 @@ const EnhancedMarketplace = () => {
   };
 
   const createAuction = async (credit) => {
-    if (!wallet?.connected) {
-      setShowWalletModal(true);
+    if (!walletData?.address) {
+      alert('Please connect your wallet first using the navbar wallet display');
       return;
     }
 
@@ -209,7 +227,7 @@ const EnhancedMarketplace = () => {
         token_id: credit.tokenId,
         start_price: credit.pricePerTon,
         duration: 7 * 24 * 3600, // 7 days
-        seller: wallet.address
+        seller: walletData?.address || 'Unknown'
       };
 
       alert(`Auction created for ${credit.projectName}! Starting price: $${credit.pricePerTon}/ton`);
@@ -284,7 +302,7 @@ const EnhancedMarketplace = () => {
             
             {/* Enhanced Wallet Connection */}
             <div className="mt-4 lg:mt-0">
-              {wallet?.connected ? (
+              {walletData?.address ? (
                 <div 
                   className="glass-card p-4 rounded-xl border border-emerald-400/30"
                   style={{
@@ -294,7 +312,7 @@ const EnhancedMarketplace = () => {
                 >
                   <div className="text-emerald-400 font-semibold mb-2">Multi-Chain Wallet Connected</div>
                   <div className="text-sm text-white/80 mb-2">
-                    {wallet.address.slice(0, 8)}...{wallet.address.slice(-6)}
+                    {walletData?.address ? `${walletData.address.slice(0, 8)}...${walletData.address.slice(-6)}` : 'Not connected'}
                   </div>
                   <div className="text-xs space-y-1">
                     <div className="flex justify-between">

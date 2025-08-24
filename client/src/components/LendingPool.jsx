@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { FaHandHoldingUsd, FaChartLine, FaShieldAlt, FaCalculator } from 'react-icons/fa';
+import { useWallet } from '../contexts/WalletContext';
 
 const LendingPool = () => {
   const [lendingPools, setLendingPools] = useState([]);
@@ -8,6 +9,15 @@ const LendingPool = () => {
   const [action, setAction] = useState('deposit'); // deposit, borrow, repay
   const [amount, setAmount] = useState('');
   const [loading, setLoading] = useState(true);
+  
+  // Get wallet functions
+  const { 
+    walletData, 
+    stakeTokens, 
+    updateEthBalance, 
+    getEthBalance,
+    getTotalCarbonCredits 
+  } = useWallet();
 
   useEffect(() => {
     fetchLendingPools();
