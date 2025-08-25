@@ -1,1 +1,22 @@
+<<<<<<< Updated upstream
 node_modules
+=======
+# Large model files - regenerate with train_model.py
+ai-engine/models/*.h5
+ai-engine/models/*.pkl
+*.h5
+*.pkl
+# Cache files
+**/__pycache__/
+**/*.pyc
+# Environment files
+.env
+.venv/
+# IDE files
+.vscode/
+.idea/
+# OS files
+.DS_Store
+Thumbs.db
+no
+>>>>>>> Stashed changes
