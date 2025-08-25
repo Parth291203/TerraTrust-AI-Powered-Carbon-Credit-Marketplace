@@ -1,6 +1,5 @@
 <<<<<<< Updated upstream
 node_modules
-=======
 # Large model files - regenerate with train_model.py
 ai-engine/models/*.h5
 ai-engine/models/*.pkl
@@ -19,4 +18,6 @@ ai-engine/models/*.pkl
 .DS_Store
 Thumbs.db
 no
+TerraTrust_clean
+
 >>>>>>> Stashed changes
